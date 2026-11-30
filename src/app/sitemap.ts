@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
+import { PRODUCTION_CANONICAL_ORIGIN } from "@/lib/site/canonical";
 
 /**
- * Sitemap apenas com rotas institucionais públicas válidas.
+ * Sitemap com rotas institucionais públicas.
  * Cursos, blog e mensagens demonstrativos ficam de fora até homologação.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "/",
+    "/inauguracao",
     "/sobre",
     "/nossa-fe",
     "/cultos-e-encontros",
@@ -17,9 +19,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return routes.map((path) => ({
-    url: path,
+    url: `${PRODUCTION_CANONICAL_ORIGIN}${path === "/" ? "" : path}`,
     lastModified: new Date(),
-    changeFrequency: path === "/" ? "weekly" : "monthly",
-    priority: path === "/" ? 1 : 0.7,
+    changeFrequency: path === "/" || path === "/inauguracao" ? "daily" : "weekly",
+    priority: path === "/" ? 1 : path === "/inauguracao" ? 0.95 : 0.7,
   }));
 }

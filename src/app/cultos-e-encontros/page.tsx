@@ -1,8 +1,12 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { ContentNotice } from "@/components/ui/ContentNotice";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { LOCATION, whatsappLink } from "@/content/contact";
+import {
+  inaugurationCampaign,
+  isInaugurationCampaignActive,
+} from "@/content/inauguration";
 import { media } from "@/content/media";
 import { getMeetings } from "@/lib/content";
 import { createPageMetadata } from "@/lib/seo/metadata";
@@ -10,19 +14,20 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 export const metadata = createPageMetadata({
   title: "Cultos e encontros",
   description:
-    "Saiba o que esperar em um encontro da Nova Vida. Horários e endereço serão publicados após confirmação oficial.",
+    "Programação da Nova Vida em Belém: Encontro das Famílias com Deus (domingo) e Libertação com Deus (sexta).",
   path: "/cultos-e-encontros",
 });
 
 export default function CultosPage() {
   const meetings = getMeetings();
+  const campaign = isInaugurationCampaignActive();
 
   return (
     <>
       <PageHero
         eyebrow="Cultos e encontros"
         title="O que esperar quando nos visitar"
-        description="Queremos reduzir a incerteza de quem vem pela primeira vez: ambiente acolhedor, Palavra, oração e comunhão — no seu ritmo."
+        description="Ambiente acolhedor, Palavra, oração e comunhão — no seu ritmo, sem pressão."
         image={media.culto.src}
         imageAlt={media.culto.alt}
         tone="photo"
@@ -36,15 +41,43 @@ export default function CultosPage() {
               Preparar visita
             </Button>
             <Button
-              href="/contato"
+              href={whatsappLink("visit")}
               variant="secondary"
+              target="_blank"
+              rel="noopener noreferrer"
               className="border-ivory/45 text-ivory hover:bg-ivory/10"
             >
-              Ver informações de contato
+              WhatsApp
             </Button>
           </>
         }
       />
+
+      {campaign ? (
+        <section className="border-b border-sand bg-olive text-on-brand">
+          <Container className="flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-sage">
+                Evento especial · 06/12/2026
+              </p>
+              <h2 className="mt-2 font-display text-2xl sm:text-3xl">
+                {inaugurationCampaign.name}
+              </h2>
+              <p className="mt-2 text-on-brand/90">
+                Domingo, 6 de dezembro, às {inaugurationCampaign.timeLabel} ·{" "}
+                {LOCATION.short}
+              </p>
+              <p className="mt-2 text-sm text-on-brand/80">
+                Este horário é do culto de inauguração e não substitui a
+                programação regular abaixo.
+              </p>
+            </div>
+            <Button href={inaugurationCampaign.path} variant="onDark">
+              Ver convite
+            </Button>
+          </Container>
+        </section>
+      ) : null}
 
       <section className="section-pad">
         <Container>
@@ -65,7 +98,7 @@ export default function CultosPage() {
               },
               {
                 title: "Tire dúvidas depois",
-                text: "Quando os canais oficiais estiverem disponíveis, será fácil falar conosco.",
+                text: "Fale conosco pelo WhatsApp para orientações sobre os encontros e a localização.",
               },
             ].map((item) => (
               <article
@@ -84,29 +117,58 @@ export default function CultosPage() {
         <Container>
           <SectionHeading
             eyebrow="Agenda"
-            title="Programação"
-            description="Encontros previstos na vida da igreja. Detalhes de horário e local serão publicados após confirmação."
+            title="Programação regular"
+            description={
+              campaign
+                ? "Horários da vida comunitária após a inauguração."
+                : "Horários confirmados da Nova Vida."
+            }
           />
           <div className="mt-8 grid gap-4">
             {meetings.map((meeting) => (
               <article
                 key={meeting.id}
-                className="rounded-[1.35rem] border border-sand bg-surface-elevated p-6 sm:flex sm:items-start sm:justify-between sm:gap-8"
+                className="rounded-[1.35rem] border border-sand bg-surface-elevated p-6"
               >
-                <div>
-                  <h3 className="font-display text-2xl">{meeting.title}</h3>
-                  <p className="mt-2 max-w-2xl text-muted">{meeting.description}</p>
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    {meeting.day ? (
+                      <p className="text-xs font-bold uppercase tracking-wider text-olive">
+                        {meeting.day}
+                      </p>
+                    ) : null}
+                    <h3 className="mt-1 font-display text-2xl sm:text-3xl">
+                      {meeting.title}
+                    </h3>
+                    <p className="mt-3 max-w-2xl text-muted">
+                      {meeting.description}
+                    </p>
+                    {meeting.location ? (
+                      <p className="mt-3 text-sm font-medium text-ink">
+                        {meeting.location}
+                      </p>
+                    ) : null}
+                  </div>
+                  {meeting.time ? (
+                    <p className="rounded-full bg-sage/40 px-4 py-2 text-sm font-bold text-olive">
+                      {meeting.time}
+                    </p>
+                  ) : null}
                 </div>
-                <p className="mt-4 shrink-0 text-sm font-bold uppercase tracking-wider text-olive sm:mt-1">
-                  Horário a confirmar
-                </p>
+                <div className="mt-5">
+                  <Button
+                    href={whatsappLink("visit")}
+                    variant="secondary"
+                    size="sm"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Informações pelo WhatsApp
+                  </Button>
+                </div>
               </article>
             ))}
           </div>
-          <ContentNotice className="mt-8">
-            Endereço, mapa e horários ainda não foram homologados. Não
-            publicamos informações inventadas nesta fase.
-          </ContentNotice>
         </Container>
       </section>
     </>

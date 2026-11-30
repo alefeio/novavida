@@ -1,7 +1,9 @@
 import type { Meeting, Message } from "@/types/content";
+import { LOCATION } from "@/content/contact";
 
 /**
  * Mensagens demonstrativas — estrutura pronta para áudio/vídeo futuros.
+ * (Não destacadas na homepage durante a campanha de inauguração.)
  */
 export const messages: Message[] = [
   {
@@ -52,28 +54,30 @@ export const messages: Message[] = [
 ];
 
 /**
- * Encontros: estrutura pronta; dados reais ainda pendentes de confirmação.
+ * Programação recorrente da igreja (após a inauguração).
+ * Não confundir com o culto especial de 06/12/2026 às 18h.
  */
 export const meetings: Meeting[] = [
   {
-    id: "meeting-celebration",
-    title: "Culto de celebração",
+    id: "meeting-familias-domingo",
+    title: "Encontro das Famílias com Deus",
     description:
-      "Encontro comunitário de adoração, Palavra e comunhão. Horário e local serão publicados após confirmação oficial.",
-    status: "pending",
+      "Um momento de celebração, ensino da Palavra, oração e comunhão, dedicado ao fortalecimento espiritual das pessoas e de suas famílias.",
+    day: "Domingo",
+    time: "9h e 18h",
+    location: LOCATION.short,
+    audience: "Toda a família",
+    status: "confirmed",
   },
   {
-    id: "meeting-study",
-    title: "Estudo bíblico",
+    id: "meeting-libertacao-sexta",
+    title: "Libertação com Deus",
     description:
-      "Espaço para leitura e reflexão da Escritura em grupo. Programação aguarda homologação.",
-    status: "pending",
-  },
-  {
-    id: "meeting-prayer",
-    title: "Encontro de oração",
-    description:
-      "Momento dedicado à intercessão e ao cuidado espiritual mútuo. Detalhes em breve.",
-    status: "pending",
+      "Um encontro de fé, oração e reflexão na Palavra de Deus, dedicado à renovação espiritual e ao fortalecimento da caminhada cristã.",
+    day: "Sexta-feira",
+    time: "19h",
+    location: LOCATION.short,
+    audience: "Toda a comunidade",
+    status: "confirmed",
   },
 ];

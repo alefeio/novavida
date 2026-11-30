@@ -1,11 +1,14 @@
 /**
- * Fonte única de imagens demonstrativas institucionais.
- * Usada pela homepage e páginas internas para manter coerência visual.
+ * Fonte única de imagens institucionais.
  */
 export const media = {
   hero: {
     src: "/images/home/hero-palavra.jpg",
-    alt: "Imagem demonstrativa: Bíblia aberta com luz natural suave",
+    alt: "Imagem institucional: Bíblia aberta com luz natural suave",
+  },
+  heroInauguration: {
+    src: "/images/home/hero-inauguracao.webp",
+    alt: "Arte ilustrativa da inauguração: família contemplando a casa de Deus ao entardecer. Representação artística, não fotografia das instalações.",
   },
   welcome: {
     src: "/images/home/welcome-acolhimento.jpg",

@@ -1,28 +1,29 @@
+import { LocationActions } from "@/components/location/LocationActions";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { ContentNotice } from "@/components/ui/ContentNotice";
-import { FormField, TextArea, TextInput } from "@/components/ui/FormField";
 import { PageHero } from "@/components/ui/PageHero";
-import { getContactInfo, getInstitution } from "@/lib/content";
+import { LOCATION, WHATSAPP, whatsappLink } from "@/content/contact";
+import { getContactInfo, getInstitution, getMeetings } from "@/lib/content";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createPageMetadata({
   title: "Contato",
   description:
-    "Canais de contato da Nova Vida. Informações oficiais serão publicadas após confirmação institucional.",
+    "Fale com a Nova Vida pelo WhatsApp e confira endereço e horários dos encontros em Belém.",
   path: "/contato",
 });
 
 export default function ContatoPage() {
   const contact = getContactInfo();
   const institution = getInstitution();
+  const meetings = getMeetings();
 
   return (
     <>
       <PageHero
         eyebrow="Contato"
         title="Fale com a Nova Vida"
-        description="Estamos preparando os canais oficiais com cuidado. Enquanto isso, esta página permanece pronta para receber as informações confirmadas."
+        description="Canais oficiais confirmados para acolher visitantes e responder dúvidas com clareza."
         breadcrumbs={[
           { label: "Início", href: "/" },
           { label: "Contato" },
@@ -39,38 +40,62 @@ export default function ContatoPage() {
             <p className="mt-2 font-display text-xl italic text-olive">
               {institution.tagline}
             </p>
-            <ContentNotice className="mt-8">{contact.notes}</ContentNotice>
-            <p className="mt-6 text-sm text-muted">
-              Não publicamos e-mail, telefone, WhatsApp ou redes sociais sem
-              confirmação oficial.
-            </p>
-            <Button href="/visite-nos" variant="secondary" className="mt-8">
-              Orientações para visitar
-            </Button>
+
+            <dl className="mt-8 space-y-4">
+              <div>
+                <dt className="text-xs font-bold uppercase tracking-wider text-olive">
+                  WhatsApp
+                </dt>
+                <dd className="mt-1 text-lg font-semibold text-ink">
+                  {WHATSAPP.display}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-bold uppercase tracking-wider text-olive">
+                  Endereço
+                </dt>
+                <dd className="mt-1 text-lg font-semibold text-ink">
+                  {LOCATION.formatted}
+                </dd>
+              </div>
+            </dl>
+
+            <p className="mt-6 text-sm text-muted">{contact.notes}</p>
+
+            <div className="mt-8">
+              <LocationActions
+                whatsappMessage="general"
+                whatsappLabel="Conversar no WhatsApp"
+                mapsLabel="Como chegar"
+              />
+            </div>
           </div>
 
           <div className="rounded-[1.5rem] border border-sand bg-surface-elevated p-6 sm:p-8">
-            <fieldset disabled className="space-y-5">
-              <legend className="font-display text-2xl">
-                Mensagem (em preparação)
-              </legend>
-              <ContentNotice>
-                O envio ainda não está disponível. Nenhum dado é coletado nesta
-                fase.
-              </ContentNotice>
-              <FormField label="Nome" htmlFor="contato-nome">
-                <TextInput id="contato-nome" name="nome" />
-              </FormField>
-              <FormField label="E-mail" htmlFor="contato-email">
-                <TextInput id="contato-email" name="email" type="email" />
-              </FormField>
-              <FormField label="Mensagem" htmlFor="contato-mensagem">
-                <TextArea id="contato-mensagem" name="mensagem" />
-              </FormField>
-              <Button type="button" disabled>
-                Envio indisponível no momento
-              </Button>
-            </fieldset>
+            <h2 className="font-display text-2xl">Horários dos encontros</h2>
+            <ul className="mt-6 space-y-4">
+              {meetings.map((meeting) => (
+                <li key={meeting.id}>
+                  <p className="text-xs font-bold uppercase tracking-wider text-olive">
+                    {meeting.day}
+                  </p>
+                  <p className="mt-1 font-display text-xl">{meeting.title}</p>
+                  <p className="font-semibold text-ink">{meeting.time}</p>
+                </li>
+              ))}
+            </ul>
+            <Button
+              href={whatsappLink("visit")}
+              className="mt-8"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Pedir orientação no WhatsApp
+            </Button>
+            <p className="mt-4 text-sm text-muted">
+              As conversas pelo WhatsApp não são armazenadas automaticamente
+              neste site.
+            </p>
           </div>
         </Container>
       </section>

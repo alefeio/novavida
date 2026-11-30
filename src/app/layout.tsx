@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Lato } from "next/font/google";
+import { CampaignBanner } from "@/components/campaign/CampaignBanner";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { WhatsAppFab } from "@/components/whatsapp/WhatsAppFab";
+import { isInaugurationCampaignActive } from "@/content/inauguration";
 import { institution } from "@/content/institution";
 import { createPageMetadata, defaultDescription } from "@/lib/seo/metadata";
 import "./globals.css";
@@ -21,6 +24,9 @@ const lato = Lato({
   display: "swap",
 });
 
+/** Revalida a campanha de inauguração sem rebuild completo. */
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   ...createPageMetadata({
     title: institution.name,
@@ -39,6 +45,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const showCampaign = isInaugurationCampaignActive();
+
   return (
     <html lang="pt-BR">
       <body className={`${cormorant.variable} ${lato.variable} antialiased`}>
@@ -48,9 +56,11 @@ export default function RootLayout({
         >
           Ir para o conteúdo principal
         </a>
+        {showCampaign ? <CampaignBanner /> : null}
         <SiteHeader />
         <main id="conteudo-principal">{children}</main>
         <SiteFooter />
+        <WhatsAppFab />
       </body>
     </html>
   );

@@ -4,10 +4,11 @@ import type {
   InstitutionalContent,
   InstitutionalValue,
 } from "@/types/content";
+import { LOCATION, WHATSAPP } from "@/content/contact";
 
 /**
- * Conteúdo institucional confirmado no briefing e no planejamento.
- * Campos pendentes ficam explícitos — não inventamos dados.
+ * Conteúdo institucional confirmado.
+ * Contato e endereço: ver `src/content/contact.ts` (fonte única).
  */
 export const institution: InstitutionalContent = {
   name: "Nova Vida — Igreja do Renascimento",
@@ -85,13 +86,16 @@ export const institution: InstitutionalContent = {
     },
   ] satisfies FaithPrinciple[],
   pendingNote:
-    "Endereço, horários, contatos, liderança, história institucional e declaração de fé completa aguardam confirmação oficial.",
+    "Liderança, história institucional e declaração de fé completa ainda aguardam confirmação oficial. E-mail e redes sociais serão publicados quando homologados.",
 };
 
 export const contactInfo: ContactInfo = {
-  status: "pending",
+  status: "confirmed",
+  address: LOCATION.formatted,
+  phone: WHATSAPP.display,
+  whatsapp: WHATSAPP.display,
   notes:
-    "Telefone, e-mail, WhatsApp, redes sociais e endereço ainda não foram homologados. Esta página permanece preparada para receber os canais oficiais.",
+    "WhatsApp e endereço confirmados. E-mail e redes sociais serão publicados após homologação.",
 };
 
 export const categoryLabels = {
