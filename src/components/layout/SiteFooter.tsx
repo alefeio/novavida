@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/layout/BrandLogo";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { LOCATION, WHATSAPP, googleMapsSearchUrl, whatsappLink } from "@/content/contact";
 import { institution } from "@/content/institution";
 import { footerNavigation } from "@/content/navigation";
-import { getContactInfo } from "@/lib/content";
 
 export function SiteFooter() {
-  const contact = getContactInfo();
   const year = new Date().getFullYear();
 
   return (
@@ -21,6 +21,34 @@ export function SiteFooter() {
             <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
               {institution.mission}
             </p>
+            <div className="mt-6 space-y-2 text-sm text-ink">
+              <p>
+                <span className="font-semibold">Endereço:</span>{" "}
+                {LOCATION.formatted}
+              </p>
+              <p>
+                <span className="font-semibold">WhatsApp:</span> {WHATSAPP.display}
+              </p>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Button
+                href={googleMapsSearchUrl()}
+                size="sm"
+                variant="secondary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Como chegar
+              </Button>
+              <Button
+                href={whatsappLink("general")}
+                size="sm"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp
+              </Button>
+            </div>
           </div>
 
           {footerNavigation.map((group) => (
@@ -45,13 +73,10 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 grid gap-4 border-t border-sand pt-8 sm:grid-cols-[1fr_auto] sm:items-end">
-          <div className="text-sm text-muted">
-            <p className="font-semibold text-ink">Contato institucional</p>
-            <p className="mt-2 max-w-xl">{contact.notes}</p>
-          </div>
           <p className="text-sm text-muted">
             © {year} {institution.shortName}. Todos os direitos reservados.
           </p>
+          <p className="text-sm text-muted">Belém — PA</p>
         </div>
       </Container>
     </footer>

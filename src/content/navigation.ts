@@ -1,14 +1,12 @@
 import type { NavigationItem } from "@/types/content";
 
-/** Navegação principal do header (desktop). */
+/** Navegação principal do header (desktop) — simplificada na campanha. */
 export const primaryNavigation: NavigationItem[] = [
   { label: "Início", href: "/" },
   { label: "Sobre nós", href: "/sobre" },
   { label: "Nossa fé", href: "/nossa-fe" },
   { label: "Cultos e encontros", href: "/cultos-e-encontros" },
   { label: "Comunidade", href: "/comunidade" },
-  { label: "Cursos", href: "/cursos" },
-  { label: "Blog", href: "/blog" },
   { label: "Contato", href: "/contato" },
 ];
 
@@ -21,7 +19,7 @@ export const visitCta: NavigationItem = {
 
 /** Links secundários (menu mobile expandido / footer). */
 export const secondaryNavigation: NavigationItem[] = [
-  { label: "Mensagens", href: "/mensagens" },
+  { label: "Inauguração", href: "/inauguracao" },
   { label: "Pedido de oração", href: "/oracao" },
   { label: "Visite-nos", href: "/visite-nos" },
 ];
@@ -42,8 +40,8 @@ export const footerNavigation: {
   {
     title: "Participe",
     items: [
+      { label: "Inauguração", href: "/inauguracao" },
       { label: "Cultos e encontros", href: "/cultos-e-encontros" },
-      { label: "Cursos", href: "/cursos" },
       { label: "Pedido de oração", href: "/oracao" },
       { label: "Contato", href: "/contato" },
     ],
@@ -53,6 +51,7 @@ export const footerNavigation: {
     items: [
       { label: "Blog", href: "/blog" },
       { label: "Mensagens", href: "/mensagens" },
+      { label: "Cursos", href: "/cursos" },
     ],
   },
 ];
