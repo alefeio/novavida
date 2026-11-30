@@ -53,9 +53,9 @@ export const inaugurationCampaign = {
     alt: "Convite: 1º Encontro das Famílias com Deus — 6 de dezembro de 2026, às 18h, Belém",
   },
   share: {
-    title: "1º Encontro das Famílias com Deus | Inauguração Nova Vida",
+    title: "1º Encontro das Famílias com Deus",
     description:
-      "Você e sua família são nossos convidados! Venha celebrar a inauguração da Nova Vida no domingo, 6 de dezembro, às 18h, em Belém.",
+      "Domingo, 06/12, às 18h. Venha celebrar a inauguração da Nova Vida. Você e sua família são bem-vindos!",
   },
   bannerText:
     "Inauguração Nova Vida — Domingo, 6 de dezembro, às 18h. Venha com sua família!",
