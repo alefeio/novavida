@@ -19,21 +19,21 @@ import {
   inaugurationEventJsonLd,
 } from "@/lib/seo/structured-data";
 
-const campaign = isInaugurationCampaignActive();
-
-export const metadata = createPageMetadata({
-  title: campaign ? inaugurationCampaign.share.title : institution.name,
-  description: campaign
-    ? inaugurationCampaign.share.description
-    : defaultDescription,
-  path: "/",
-  imagePath: campaign
-    ? inaugurationCampaign.ogImage.src
-    : undefined,
-  imageAlt: campaign ? inaugurationCampaign.ogImage.alt : undefined,
-});
+export function generateMetadata() {
+  const campaign = isInaugurationCampaignActive();
+  return createPageMetadata({
+    title: campaign ? inaugurationCampaign.share.title : institution.name,
+    description: campaign
+      ? inaugurationCampaign.share.description
+      : defaultDescription,
+    path: "/",
+    imagePath: campaign ? inaugurationCampaign.ogImage.src : undefined,
+    imageAlt: campaign ? inaugurationCampaign.ogImage.alt : undefined,
+  });
+}
 
 export default function HomePage() {
+  const campaign = isInaugurationCampaignActive();
   return (
     <>
       <JsonLd data={churchJsonLd()} />

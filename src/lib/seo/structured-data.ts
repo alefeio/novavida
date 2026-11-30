@@ -29,7 +29,6 @@ export function inaugurationEventJsonLd() {
     name: inaugurationCampaign.name,
     description: inaugurationCampaign.share.description,
     startDate: inaugurationCampaign.startsAtIso,
-    endDate: inaugurationCampaign.endsAtIso,
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     eventStatus: "https://schema.org/EventScheduled",
     image: [absoluteUrl(inaugurationCampaign.ogImage.src)],
@@ -50,6 +49,5 @@ export function inaugurationEventJsonLd() {
       name: institution.name,
       url: PRODUCTION_CANONICAL_ORIGIN,
     },
-    isAccessibleForFree: true,
   };
 }

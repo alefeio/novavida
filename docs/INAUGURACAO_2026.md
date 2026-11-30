@@ -7,7 +7,8 @@
 ## Ativar / desativar
 
 1. Interruptor manual: `inaugurationCampaign.enabled = false`.
-2. Expiração automática: após `campaignEndsAtIso` (fim do dia 06/12/2026 em Belém), `isInaugurationCampaignActive()` retorna `false`.
+2. Expiração automática: após `campaignEndsAtIso` (`2026-12-06T23:59:59.999-03:00`, fim do dia 06/12/2026 em Belém), `isInaugurationCampaignActive()` retorna `false`. A homepage recalcula a campanha e seus metadados a cada renderização/revalidação. ISR pode servir conteúdo anterior até a próxima revalidação bem-sucedida.
+3. O calendário ICS e o JSON-LD informam apenas o início confirmado às 18h; não informam duração, horário final ou gratuidade não confirmados.
 
 Com a campanha inativa:
 

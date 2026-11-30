@@ -19,13 +19,18 @@ import {
 
 const event = inaugurationCampaign;
 
-export const metadata = createPageMetadata({
-  title: event.share.title,
-  description: event.share.description,
-  path: event.path,
-  imagePath: event.ogImage.src,
-  imageAlt: event.ogImage.alt,
-});
+export function generateMetadata() {
+  const past = isInaugurationPast();
+  return createPageMetadata({
+    title: event.share.title,
+    description: past
+      ? "Registro do 1º Encontro das Famílias com Deus, marcado para 6 de dezembro de 2026, às 18h, em Belém."
+      : event.share.description,
+    path: event.path,
+    imagePath: event.ogImage.src,
+    imageAlt: event.ogImage.alt,
+  });
+}
 
 export default function InauguracaoPage() {
   const past = isInaugurationPast();
@@ -88,7 +93,10 @@ export default function InauguracaoPage() {
             <h2 className="mt-4 font-display text-[length:var(--text-3xl)]">
               Um novo começo para nossas famílias
             </h2>
-            {event.longDescription.map((paragraph) => (
+            {(past
+              ? [event.longDescription[0], "O primeiro encontro da Nova Vida foi anunciado para 6 de dezembro de 2026, às 18h. Consulte a programação atual para os próximos encontros."]
+              : event.longDescription
+            ).map((paragraph) => (
               <p
                 key={paragraph.slice(0, 24)}
                 className="mt-4 text-[length:var(--text-lg)] leading-relaxed text-muted"

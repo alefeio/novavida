@@ -31,13 +31,12 @@ export const inaugurationCampaign = {
   timeLabel: "18h",
   /** Início do evento em America/Belem */
   startsAtIso: "2026-12-06T18:00:00-03:00",
-  /** Fim estimado (não divulgado como programação) — para ICS */
-  endsAtIso: "2026-12-06T20:00:00-03:00",
+  /** Horário de término não confirmado; não publicar duração estimada. */
   /**
    * Após este instante a campanha deixa de ser anunciada como futura.
    * Fim do dia 06/12/2026 em Belém.
    */
-  campaignEndsAtIso: "2026-12-07T02:59:59.999-03:00",
+  campaignEndsAtIso: "2026-12-06T23:59:59.999-03:00",
   location: LOCATION,
   path: "/inauguracao",
   heroImage: {

@@ -14,7 +14,6 @@ export function buildInaugurationIcs(): string {
   const uid = `${inaugurationCampaign.id}@novavida-navy.vercel.app`;
   const stamp = toIcsUtc(new Date().toISOString());
   const start = toIcsUtc(inaugurationCampaign.startsAtIso);
-  const end = toIcsUtc(inaugurationCampaign.endsAtIso);
   const summary = inaugurationCampaign.name;
   const description = `${inaugurationCampaign.subtitle} ${inaugurationCampaign.welcome}`;
   const location = inaugurationCampaign.location.formatted;
@@ -29,7 +28,6 @@ export function buildInaugurationIcs(): string {
     `UID:${uid}`,
     `DTSTAMP:${stamp}`,
     `DTSTART:${start}`,
-    `DTEND:${end}`,
     `SUMMARY:${escapeIcs(summary)}`,
     `DESCRIPTION:${escapeIcs(description)}`,
     `LOCATION:${escapeIcs(location)}`,
