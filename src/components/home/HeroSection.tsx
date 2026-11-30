@@ -21,11 +21,18 @@ function InaugurationHero() {
 
   return (
     <section className="relative isolate overflow-hidden">
+      {/* Um único H1 acessível; os títulos visuais abaixo são apresentacionais */}
+      <h1 className="sr-only">{event.name}</h1>
+      <p className="sr-only">
+        {event.eyebrow}. {event.dateShort}. Às {event.timeLabel}.{" "}
+        {event.location.short}. “{event.verse.text}” — {event.verse.reference}
+      </p>
+
       {/* Desktop / tablet: imagem full-bleed com texto à esquerda */}
       <div className="relative hidden min-h-[min(88vh,52rem)] sm:block sm:min-h-[min(90vh,54rem)]">
         <Image
           src={event.heroImage.src}
-          alt={event.heroImage.alt}
+          alt=""
           fill
           priority
           className="object-cover object-[72%_center] lg:object-[68%_center]"
@@ -47,12 +54,18 @@ function InaugurationHero() {
               aria-hidden="true"
               className="pointer-events-none absolute -inset-x-6 -inset-y-8 -z-10 rounded-[1.75rem] bg-[linear-gradient(155deg,color-mix(in_srgb,var(--color-graphite)_55%,transparent)_0%,color-mix(in_srgb,var(--color-olive)_28%,transparent)_50%,transparent_100%)]"
             />
-            <p className="text-[0.65rem] font-bold uppercase tracking-[0.18em] text-gold sm:text-[0.7rem] sm:tracking-[0.2em]">
+            <p
+              aria-hidden="true"
+              className="text-[0.65rem] font-bold uppercase tracking-[0.18em] text-gold sm:text-[0.7rem] sm:tracking-[0.2em]"
+            >
               {event.eyebrow}
             </p>
-            <h1 className="hero-title mt-4 font-display text-[clamp(2.1rem,5.2vw,3.75rem)] leading-[1.08] text-[#f6f2e8] [text-shadow:0_1px_2px_color-mix(in_srgb,var(--color-graphite)_50%,transparent),0_10px_32px_color-mix(in_srgb,var(--color-graphite)_30%,transparent)]">
+            <p
+              aria-hidden="true"
+              className="hero-title mt-4 font-display text-[clamp(2.1rem,5.2vw,3.75rem)] leading-[1.08] text-[#f6f2e8] [text-shadow:0_1px_2px_color-mix(in_srgb,var(--color-graphite)_50%,transparent),0_10px_32px_color-mix(in_srgb,var(--color-graphite)_30%,transparent)]"
+            >
               {event.name}
-            </h1>
+            </p>
             <p className="mt-3 font-display text-[clamp(1.2rem,2.8vw,1.65rem)] italic leading-snug text-[#f6f2e8]/95">
               {event.subtitle}
             </p>
@@ -88,9 +101,6 @@ function InaugurationHero() {
                 Fale conosco pelo WhatsApp
               </Button>
             </div>
-            <blockquote className="sr-only">
-              “{event.verse.text}” — {event.verse.reference}
-            </blockquote>
           </div>
         </Container>
       </div>
@@ -112,12 +122,18 @@ function InaugurationHero() {
           />
         </div>
         <div className="bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-sand)_28%,var(--color-ivory)),var(--color-ivory))] px-4 pb-10 pt-2">
-          <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-olive">
+          <p
+            aria-hidden="true"
+            className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-olive"
+          >
             {event.eyebrow}
           </p>
-          <h1 className="mt-3 font-display text-[clamp(1.85rem,8vw,2.45rem)] leading-[1.1] text-ink">
+          <p
+            aria-hidden="true"
+            className="mt-3 font-display text-[clamp(1.85rem,8vw,2.45rem)] leading-[1.1] text-ink"
+          >
             {event.name}
-          </h1>
+          </p>
           <p className="mt-2 font-display text-xl italic text-olive">
             {event.subtitle}
           </p>
