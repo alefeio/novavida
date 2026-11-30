@@ -1,4 +1,5 @@
 import { inaugurationCampaign } from "@/content/inauguration";
+import { PRODUCTION_CANONICAL_ORIGIN } from "@/lib/site/canonical";
 
 function toIcsUtc(isoLocalOffset: string): string {
   const d = new Date(isoLocalOffset);
@@ -31,7 +32,7 @@ export function buildInaugurationIcs(): string {
     `SUMMARY:${escapeIcs(summary)}`,
     `DESCRIPTION:${escapeIcs(description)}`,
     `LOCATION:${escapeIcs(location)}`,
-    `URL:https://novavida-navy.vercel.app${inaugurationCampaign.path}`,
+    `URL:${PRODUCTION_CANONICAL_ORIGIN}${inaugurationCampaign.path}`,
     "END:VEVENT",
     "END:VCALENDAR",
   ].join("\r\n");

@@ -1,9 +1,9 @@
 /**
  * URL canônica centralizada da Nova Vida.
- * Produção pública atual: novavida-navy.vercel.app (não usar novavida.vercel.app).
+ * Produção pública atual: www.anovavida.com.br (domínio próprio sem redirecionamento).
  */
 
-export const PRODUCTION_CANONICAL_ORIGIN = "https://novavida-navy.vercel.app";
+export const PRODUCTION_CANONICAL_ORIGIN = "https://www.anovavida.com.br";
 
 /**
  * Base para Metadata API / Open Graph.

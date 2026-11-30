@@ -2,7 +2,7 @@
 
 ## Canônico
 
-Produção pública atual: `https://novavida-navy.vercel.app`  
+Produção pública atual: `https://www.anovavida.com.br`  
 (Não usar `novavida.vercel.app` — outro projeto.)
 
 Configuração central: `src/lib/site/canonical.ts`  
@@ -23,3 +23,7 @@ Override opcional: `NEXT_PUBLIC_SITE_URL` / `CANONICAL_SITE_URL`.
 ## Cache de prévia
 
 WhatsApp/Facebook podem cachear a prévia antiga. Após deploy, pode ser necessário invalidar o cache do depurador da Meta ou alterar o nome do arquivo da imagem OG.
+
+## Domínio próprio e WhatsApp
+
+O domínio sem www redireciona para `https://www.anovavida.com.br`, que é o canônico. Usar esse domínio em `og:url`, `og:image`, `twitter:image`, sitemap e links de compartilhamento; não usar hosts Vercel protegidos. O `htmlLimitedBots: /.*/` mantém os metadados no head inicial mesmo para crawlers sem JavaScript. As imagens sociais continuam estáticas em `public/images/social/`. Não desativar a proteção dos Previews. Validar a URL pública e a imagem sem cookies, inclusive com user-agent WhatsApp e facebookexternalhit.
