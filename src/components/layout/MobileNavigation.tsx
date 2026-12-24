@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Menu, X } from "lucide-react";
 import {
   primaryNavigation,
@@ -16,6 +17,8 @@ export function MobileNavigation() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const panelId = useId();
+  const titleId = `${panelId}-title`;
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const openRef = useRef<HTMLButtonElement>(null);
 
@@ -24,21 +27,30 @@ export function MobileNavigation() {
   }, [pathname]);
 
   useEffect(() => {
-    if (!open) return;
+    const dialog = dialogRef.current;
+    if (!open || !dialog) return;
+
+    const opener = openRef.current;
     const previous = document.body.style.overflow;
+    const desktop = window.matchMedia("(min-width: 64rem)");
+
+    // A camada superior nativa do navegador não fica presa ao contexto de
+    // empilhamento criado pelo header sticky com backdrop-filter.
+    if (!dialog.open) dialog.showModal();
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
 
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        openRef.current?.focus();
-      }
+    const onDesktop = () => {
+      if (desktop.matches) setOpen(false);
     };
-    window.addEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", onDesktop);
+    onDesktop();
+
     return () => {
+      desktop.removeEventListener("change", onDesktop);
       document.body.style.overflow = previous;
-      window.removeEventListener("keydown", onKeyDown);
+      if (dialog.open) dialog.close();
+      if (!desktop.matches) opener?.focus({ preventScroll: true });
     };
   }, [open]);
 
@@ -55,6 +67,7 @@ export function MobileNavigation() {
         ref={openRef}
         type="button"
         className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--color-olive)_30%,var(--color-sand))] text-ink"
+        aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen(true)}
@@ -63,40 +76,35 @@ export function MobileNavigation() {
         <Menu className="h-5 w-5" aria-hidden />
       </button>
 
-      {open ? (
-        <div className="fixed inset-0 z-50 max-w-[100vw] overflow-x-hidden">
-          <button
-            type="button"
-            className="absolute inset-0 bg-graphite/45"
-            aria-label="Fechar menu"
-            onClick={() => {
-              setOpen(false);
-              openRef.current?.focus();
-            }}
-          />
-          <div
-            id={panelId}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Menu de navegação"
-            className="absolute inset-y-0 right-0 flex w-[min(100%,24rem)] max-w-[100vw] flex-col bg-ivory shadow-soft"
-          >
+      {open ? createPortal(
+        <dialog
+          ref={dialogRef}
+          id={panelId}
+          aria-labelledby={titleId}
+          aria-modal="true"
+          className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 backdrop:bg-graphite/45"
+          onCancel={(event) => {
+            event.preventDefault();
+            setOpen(false);
+          }}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setOpen(false);
+          }}
+        >
+          <div className="absolute inset-y-0 right-0 flex w-[min(100%,24rem)] max-w-full flex-col bg-ivory shadow-soft">
             <div className="flex items-center justify-between border-b border-sand px-4 py-4">
-              <p className="font-display text-xl text-ink">Menu</p>
+              <p id={titleId} className="font-display text-xl text-ink">Menu</p>
               <button
                 ref={closeRef}
                 type="button"
                 className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-sand"
-                onClick={() => {
-                  setOpen(false);
-                  openRef.current?.focus();
-                }}
+                onClick={() => setOpen(false)}
               >
                 <span className="sr-only">Fechar menu</span>
                 <X className="h-5 w-5" aria-hidden />
               </button>
             </div>
-            <nav className="flex-1 overflow-y-auto overscroll-contain px-4 py-6">
+            <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-6">
               <ul className="space-y-1">
                 {items.map((item) => {
                   const active =
@@ -133,7 +141,8 @@ export function MobileNavigation() {
               </div>
             </nav>
           </div>
-        </div>
+        </dialog>,
+        document.body,
       ) : null}
     </div>
   );
