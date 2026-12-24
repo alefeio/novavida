@@ -27,7 +27,16 @@ export const WHATSAPP = {
       "Olá! Gostaria de saber mais sobre o 1º Encontro das Famílias com Deus, no dia 6 de dezembro, às 18h.",
     visit:
       "Olá! Gostaria de visitar a Nova Vida. Poderiam me orientar sobre os encontros e a localização?",
+    prayer:
+      "Olá! Gostaria de conversar sobre um pedido de oração.",
+    cells:
+      "Olá! Gostaria de saber mais sobre os encontros em células da Nova Vida.",
   },
+} as const;
+
+export const INSTAGRAM = {
+  handle: "@novavida.belem",
+  url: "https://www.instagram.com/novavida.belem/",
 } as const;
 
 export function whatsappLink(

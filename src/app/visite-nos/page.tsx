@@ -27,8 +27,9 @@ export default function VisiteNosPage() {
     <>
       <PageHero
         eyebrow="Visite-nos"
-        title="Sua primeira visita, com tranquilidade"
-        description="Queremos que você se sinta bem-vindo desde o primeiro contato — com clareza, respeito e sem pressão."
+        title="Venha conhecer a Nova Vida"
+        description="Confira os horários e como chegar à igreja. Você e sua família são bem-vindos."
+        compact
         image={media.welcome.src}
         imageAlt={media.welcome.alt}
         tone="photo"
@@ -76,6 +77,44 @@ export default function VisiteNosPage() {
         </section>
       ) : null}
 
+      <section className="surface-sand section-pad">
+        <Container className="grid gap-10 lg:grid-cols-2">
+          <div>
+            <SectionHeading
+              eyebrow="Local"
+              title="Como chegar"
+              description={LOCATION.formatted}
+            />
+            <LocationActions className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" />
+          </div>
+          <div>
+            <SectionHeading
+              eyebrow="Horários"
+              title="Programação regular"
+              description={
+                campaign
+                  ? "Após a inauguração, estes serão os horários regulares da igreja."
+                  : "Horários confirmados da Nova Vida."
+              }
+            />
+            <ul className="mt-8 space-y-3">
+              {meetings.map((meeting) => (
+                <li
+                  key={meeting.id}
+                  className="rounded-xl border border-sand bg-surface-elevated px-4 py-4"
+                >
+                  <p className="text-xs font-bold uppercase tracking-wider text-olive">
+                    {meeting.day}
+                  </p>
+                  <p className="mt-1 font-display text-xl">{meeting.title}</p>
+                  <p className="mt-1 font-semibold text-ink">{meeting.time}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
+
       <section className="section-pad">
         <Container>
           <SectionHeading
@@ -111,44 +150,6 @@ export default function VisiteNosPage() {
                 </p>
               </article>
             ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="surface-sand section-pad">
-        <Container className="grid gap-10 lg:grid-cols-2">
-          <div>
-            <SectionHeading
-              eyebrow="Local"
-              title="Como chegar"
-              description={LOCATION.formatted}
-            />
-            <LocationActions className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" />
-          </div>
-          <div>
-            <SectionHeading
-              eyebrow="Horários"
-              title="Programação regular"
-              description={
-                campaign
-                  ? "Após a inauguração, estes serão os horários regulares da igreja."
-                  : "Horários confirmados da Nova Vida."
-              }
-            />
-            <ul className="mt-8 space-y-3">
-              {meetings.map((meeting) => (
-                <li
-                  key={meeting.id}
-                  className="rounded-xl border border-sand bg-surface-elevated px-4 py-4"
-                >
-                  <p className="text-xs font-bold uppercase tracking-wider text-olive">
-                    {meeting.day}
-                  </p>
-                  <p className="mt-1 font-display text-xl">{meeting.title}</p>
-                  <p className="mt-1 font-semibold text-ink">{meeting.time}</p>
-                </li>
-              ))}
-            </ul>
           </div>
         </Container>
       </section>

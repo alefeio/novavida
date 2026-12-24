@@ -39,14 +39,16 @@ Confirmados nesta fase:
 - Princípio de acolhimento sem pressão
 - Paleta, tipografia e marca oficial
 - Direção fotográfica do manual
+- Endereço, WhatsApp, Instagram e horários semanais (terça 19h, sexta 19h, domingo 9h/18h)
+- Fundadores e data de inauguração (06/12/2026)
 
 Aguardando confirmação:
 
-- Endereço e mapa
-- Horários de cultos e encontros
-- Telefone, WhatsApp, e-mail, redes
-- Liderança e biografias
-- História institucional
+- Coordenadas e Place ID para mapa preciso
+- Horários e endereços das células; programação especial e feriados
+- E-mail e demais redes sociais
+- Biografias e funções detalhadas de liderança
+- História institucional ampliada
 - Declaração de fé completa
 - Ministérios e programação infantil
 - Fotos reais autorizadas

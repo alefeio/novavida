@@ -1,4 +1,4 @@
-import { LOCATION, WHATSAPP } from "@/content/contact";
+import { INSTAGRAM, LOCATION, WHATSAPP } from "@/content/contact";
 import { inaugurationCampaign } from "@/content/inauguration";
 import { institution } from "@/content/institution";
 import { absoluteUrl, PRODUCTION_CANONICAL_ORIGIN } from "@/lib/site/canonical";
@@ -12,6 +12,7 @@ export function churchJsonLd() {
     description: institution.mission,
     url: PRODUCTION_CANONICAL_ORIGIN,
     telephone: WHATSAPP.e164,
+    sameAs: [INSTAGRAM.url],
     address: {
       "@type": "PostalAddress",
       streetAddress: LOCATION.streetAddress,

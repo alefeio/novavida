@@ -2,9 +2,10 @@ import Link from "next/link";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { LOCATION, WHATSAPP, googleMapsSearchUrl, whatsappLink } from "@/content/contact";
+import { INSTAGRAM, LOCATION, WHATSAPP, googleMapsSearchUrl, whatsappLink } from "@/content/contact";
 import { institution } from "@/content/institution";
 import { footerNavigation } from "@/content/navigation";
+import { getMeetings } from "@/lib/content";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -48,6 +49,9 @@ export function SiteFooter() {
               >
                 WhatsApp
               </Button>
+              <Button href={INSTAGRAM.url} variant="secondary" size="sm" target="_blank" rel="noopener noreferrer">
+                Instagram
+              </Button>
             </div>
           </div>
 
@@ -70,6 +74,17 @@ export function SiteFooter() {
               </ul>
             </div>
           ))}
+          <div>
+            <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-olive">Cultos da semana</h2>
+            <ul className="mt-4 space-y-3 text-sm text-ink">
+              {getMeetings().map((meeting) => (
+                <li key={meeting.id}>
+                  <p className="font-bold">{meeting.day} · {meeting.time}</p>
+                  <p>{meeting.title}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <div className="mt-12 grid gap-4 border-t border-sand pt-8 sm:grid-cols-[1fr_auto] sm:items-end">

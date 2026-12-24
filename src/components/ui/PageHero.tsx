@@ -47,7 +47,7 @@ export function PageHero({
           <div
             className={
               onPhoto
-                ? "absolute inset-0 bg-[linear-gradient(105deg,color-mix(in_srgb,var(--color-graphite)_72%,transparent)_0%,color-mix(in_srgb,var(--color-graphite)_48%,transparent)_55%,color-mix(in_srgb,var(--color-olive)_40%,transparent)_100%)]"
+                ? "absolute inset-0 bg-[linear-gradient(105deg,color-mix(in_srgb,var(--color-graphite)_92%,transparent)_0%,color-mix(in_srgb,var(--color-graphite)_82%,transparent)_55%,color-mix(in_srgb,var(--color-graphite)_62%,transparent)_100%)]"
                 : "absolute inset-0 bg-[linear-gradient(105deg,color-mix(in_srgb,var(--color-ivory)_93%,transparent)_0%,color-mix(in_srgb,var(--color-ivory)_82%,transparent)_52%,color-mix(in_srgb,var(--color-graphite)_35%,transparent)_100%)]"
             }
           />
@@ -79,7 +79,7 @@ export function PageHero({
         <h1
           className={cn(
             "max-w-3xl font-display text-[length:var(--text-hero)]",
-            onPhoto && "text-ivory",
+            onPhoto && "hero-title text-ivory",
           )}
         >
           {title}

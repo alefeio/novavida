@@ -22,13 +22,13 @@ const event = inaugurationCampaign;
 export function generateMetadata() {
   const past = isInaugurationPast();
   return createPageMetadata({
-    title: event.share.title,
+    title: past ? "Nossa inauguração — 6 de dezembro de 2026" : event.share.title,
     description: past
-      ? "Registro do 1º Encontro das Famílias com Deus, marcado para 6 de dezembro de 2026, às 18h, em Belém."
+      ? "A Nova Vida iniciou sua caminhada em Belém em 6 de dezembro de 2026. Conheça a programação semanal atual da igreja."
       : event.share.description,
     path: event.path,
-    imagePath: event.ogImage.src,
-    imageAlt: event.ogImage.alt,
+    imagePath: past ? undefined : event.ogImage.src,
+    imageAlt: past ? undefined : event.ogImage.alt,
   });
 }
 
@@ -38,7 +38,7 @@ export default function InauguracaoPage() {
   return (
     <>
       <JsonLd data={churchJsonLd()} />
-      <JsonLd data={inaugurationEventJsonLd()} />
+      {!past ? <JsonLd data={inaugurationEventJsonLd()} /> : null}
 
       <PageHero
         eyebrow={past ? "Evento realizado" : "Inauguração Nova Vida"}
@@ -94,7 +94,7 @@ export default function InauguracaoPage() {
               Um novo começo para nossas famílias
             </h2>
             {(past
-              ? [event.longDescription[0], "O primeiro encontro da Nova Vida foi anunciado para 6 de dezembro de 2026, às 18h. Consulte a programação atual para os próximos encontros."]
+              ? [event.longDescription[0], "A inauguração aconteceu em 6 de dezembro de 2026, às 18h. Consulte a programação semanal e venha participar dos próximos encontros."]
               : event.longDescription
             ).map((paragraph) => (
               <p
@@ -168,10 +168,10 @@ export default function InauguracaoPage() {
                 <ShareInviteButton />
               </div>
             ) : (
-              <p className="mt-6 text-sm text-muted">
-                Este encontro já foi realizado. Consulte a programação atual de
-                cultos e encontros.
-              </p>
+              <div className="mt-6 space-y-3">
+                <p className="text-sm text-muted">Este encontro já foi realizado.</p>
+                <Button href="/cultos-e-encontros">Ver cultos da semana</Button>
+              </div>
             )}
           </aside>
         </Container>

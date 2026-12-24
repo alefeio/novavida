@@ -4,6 +4,7 @@ import { CallToAction } from "@/components/ui/CallToAction";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { whatsappLink } from "@/content/contact";
 import { media } from "@/content/media";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
@@ -41,8 +42,7 @@ export default function ComunidadePage() {
               igrejas — serve a Cristo e cuida de pessoas.
             </p>
             <p>
-              Iniciativas e ministérios específicos serão apresentados somente
-              quando estiverem confirmados.
+              Além dos cultos, os encontros em células são oportunidades de convivência, oração e estudo da Palavra.
             </p>
           </>
         }
@@ -84,20 +84,27 @@ export default function ComunidadePage() {
         </Container>
       </section>
 
+      <section className="section-pad">
+        <Container>
+          <SectionHeading title="Encontros em células" description="Consulte nossa equipe para saber os locais e horários dos próximos encontros." />
+          <Button href={whatsappLink("cells")} className="mt-6" target="_blank" rel="noopener noreferrer">Informações sobre células</Button>
+        </Container>
+      </section>
+
       <CallToAction
         title="Quer conhecer de perto?"
-        description="Prepare sua visita ou acompanhe conteúdos que ajudam a crescer na fé."
+        description="Prepare sua visita ou conheça os encontros da semana."
         actions={
           <>
             <Button href="/visite-nos" variant="onDark">
               Visite-nos
             </Button>
             <Button
-              href="/cursos"
+              href="/cultos-e-encontros"
               variant="secondary"
               className="border-ivory/45 text-ivory hover:bg-ivory/10"
             >
-              Ver cursos
+              Ver cultos e encontros
             </Button>
           </>
         }

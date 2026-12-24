@@ -26,11 +26,10 @@ export function PrayerSection() {
             </h2>
             <p className="mt-4 text-[length:var(--text-lg)] text-muted">
               Se há algo em seu coração, queremos caminhar em oração com
-              sensibilidade e respeito. O envio digital ainda será integrado;
-              a página explica como o cuidado funcionará.
+              sensibilidade e respeito. Entre em contato pelo WhatsApp para conversar com nossa equipe.
             </p>
             <div className="mt-8">
-              <Button href="/oracao">Conhecer o espaço de oração</Button>
+              <Button href="/oracao">Pedir oração</Button>
             </div>
           </div>
         </div>

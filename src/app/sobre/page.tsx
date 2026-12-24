@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
 import { QuoteBlock } from "@/components/ui/QuoteBlock";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { institution } from "@/content/institution";
+import { founders, institution } from "@/content/institution";
 import { media } from "@/content/media";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
@@ -49,6 +49,24 @@ export default function SobrePage() {
         </Container>
       </section>
 
+      <section className="section-pad border-t border-sand">
+        <Container>
+          <SectionHeading
+            title="Nossa história"
+            description="A Nova Vida iniciou sua caminhada em Belém em 6 de dezembro de 2026, com o propósito de renovar vidas pela Palavra e fortalecer famílias."
+          />
+          <div className="mt-8">
+            <h3 className="font-display text-2xl">Fundadores</h3>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {founders.map((founder) => (
+                <li key={founder} className="rounded-xl border border-sand bg-surface-elevated p-4 font-semibold text-ink">{founder}</li>
+              ))}
+            </ul>
+            <Button href="/inauguracao" variant="secondary" className="mt-6">Conheça nossa inauguração</Button>
+          </div>
+        </Container>
+      </section>
+
       <section className="surface-sand section-pad">
         <Container>
           <SectionHeading
@@ -72,7 +90,7 @@ export default function SobrePage() {
 
       <CallToAction
         title="Venha caminhar conosco"
-        description="Conheça nossa fé ou prepare uma visita com tranquilidade. Os canais oficiais de atendimento serão publicados quando confirmados."
+        description="Conheça nossa fé, confira a programação semanal e venha nos visitar."
         actions={
           <>
             <Button href="/nossa-fe" variant="onDark">

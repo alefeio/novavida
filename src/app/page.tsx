@@ -40,10 +40,10 @@ export default function HomePage() {
       {campaign ? <JsonLd data={inaugurationEventJsonLd()} /> : null}
       <HeroSection />
       {campaign ? <InaugurationHighlight /> : null}
+      <MeetingsSection />
       <WelcomeSection />
       <SectionDivider />
       <MissionSection />
-      <MeetingsSection />
       <CommunitySection />
       <PrayerSection />
       <InviteSection />
