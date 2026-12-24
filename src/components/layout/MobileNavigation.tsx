@@ -30,6 +30,7 @@ export function MobileNavigation() {
     const dialog = dialogRef.current;
     if (!open || !dialog) return;
 
+    const opener = openRef.current;
     const previous = document.body.style.overflow;
     const desktop = window.matchMedia("(min-width: 64rem)");
 
@@ -49,7 +50,7 @@ export function MobileNavigation() {
       desktop.removeEventListener("change", onDesktop);
       document.body.style.overflow = previous;
       if (dialog.open) dialog.close();
-      if (!desktop.matches) openRef.current?.focus({ preventScroll: true });
+      if (!desktop.matches) opener?.focus({ preventScroll: true });
     };
   }, [open]);
 
