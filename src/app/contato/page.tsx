@@ -2,8 +2,8 @@ import { LocationActions } from "@/components/location/LocationActions";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
-import { LOCATION, WHATSAPP, whatsappLink } from "@/content/contact";
-import { getContactInfo, getInstitution, getMeetings } from "@/lib/content";
+import { INSTAGRAM, LOCATION, WHATSAPP, whatsappLink } from "@/content/contact";
+import { getInstitution, getMeetings } from "@/lib/content";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createPageMetadata({
@@ -14,7 +14,6 @@ export const metadata = createPageMetadata({
 });
 
 export default function ContatoPage() {
-  const contact = getContactInfo();
   const institution = getInstitution();
   const meetings = getMeetings();
 
@@ -23,7 +22,8 @@ export default function ContatoPage() {
       <PageHero
         eyebrow="Contato"
         title="Fale com a Nova Vida"
-        description="Canais oficiais confirmados para acolher visitantes e responder dúvidas com clareza."
+        description="Entre em contato, acompanhe as novidades e encontre nossa igreja em Belém."
+        compact
         breadcrumbs={[
           { label: "Início", href: "/" },
           { label: "Contato" },
@@ -47,7 +47,7 @@ export default function ContatoPage() {
                   WhatsApp
                 </dt>
                 <dd className="mt-1 text-lg font-semibold text-ink">
-                  {WHATSAPP.display}
+                  <a href={whatsappLink("general")} target="_blank" rel="noopener noreferrer" className="underline decoration-sage underline-offset-4">{WHATSAPP.display}</a>
                 </dd>
               </div>
               <div>
@@ -58,9 +58,13 @@ export default function ContatoPage() {
                   {LOCATION.formatted}
                 </dd>
               </div>
+              <div>
+                <dt className="text-xs font-bold uppercase tracking-wider text-olive">Instagram</dt>
+                <dd className="mt-1 text-lg font-semibold text-ink">
+                  <a href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer" className="underline decoration-sage underline-offset-4">{INSTAGRAM.handle}</a>
+                </dd>
+              </div>
             </dl>
-
-            <p className="mt-6 text-sm text-muted">{contact.notes}</p>
 
             <div className="mt-8">
               <LocationActions

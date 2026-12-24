@@ -4,7 +4,7 @@ import type {
   InstitutionalContent,
   InstitutionalValue,
 } from "@/types/content";
-import { LOCATION, WHATSAPP } from "@/content/contact";
+import { INSTAGRAM, LOCATION, WHATSAPP } from "@/content/contact";
 
 /**
  * Conteúdo institucional confirmado.
@@ -86,7 +86,7 @@ export const institution: InstitutionalContent = {
     },
   ] satisfies FaithPrinciple[],
   pendingNote:
-    "Liderança, história institucional e declaração de fé completa ainda aguardam confirmação oficial. E-mail e redes sociais serão publicados quando homologados.",
+    "Declaração de fé completa, e-mail e detalhes dos ministérios ainda aguardam confirmação oficial.",
 };
 
 export const contactInfo: ContactInfo = {
@@ -94,9 +94,17 @@ export const contactInfo: ContactInfo = {
   address: LOCATION.formatted,
   phone: WHATSAPP.display,
   whatsapp: WHATSAPP.display,
-  notes:
-    "WhatsApp e endereço confirmados. E-mail e redes sociais serão publicados após homologação.",
+  social: [{ platform: "Instagram", url: INSTAGRAM.url, label: INSTAGRAM.handle }],
+  notes: "Acompanhe avisos e novidades pelo Instagram oficial.",
 };
+
+/** Fundadores identificados no material institucional. */
+export const founders = [
+  "Pastor Luan",
+  "Missionária Camila",
+  "Obreira Karen",
+  "Obreiro Alexandre",
+] as const;
 
 export const categoryLabels = {
   courses: {

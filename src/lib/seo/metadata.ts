@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { institution } from "@/content/institution";
+import { meetings } from "@/content/messages";
 import {
   absoluteUrl,
   DEFAULT_OG_IMAGE_ALT,
@@ -13,7 +14,7 @@ const siteName = institution.name;
 
 /** Descrição institucional para compartilhamento social (WhatsApp/OG). */
 export const defaultDescription =
-  "Renovando Vidas pela Palavra. Um lugar de fé, acolhimento e comunhão para crescer em Jesus e fortalecer famílias.";
+  `Nova Vida em Belém — Renovando Vidas pela Palavra. Cultos: ${meetings.map((meeting) => `${meeting.day}, ${meeting.time}`).join("; ")}. Venha nos visitar.`;
 
 export function createPageMetadata({
   title,

@@ -54,19 +54,19 @@ export const messages: Message[] = [
 ];
 
 /**
- * Programação recorrente da igreja (após a inauguração).
+ * Programação semanal regular da igreja.
  * Não confundir com o culto especial de 06/12/2026 às 18h.
  */
 export const meetings: Meeting[] = [
   {
-    id: "meeting-familias-domingo",
-    title: "Encontro das Famílias com Deus",
+    id: "meeting-cura-terca",
+    title: "Noite de Cura",
     description:
-      "Um momento de celebração, ensino da Palavra, oração e comunhão, dedicado ao fortalecimento espiritual das pessoas e de suas famílias.",
-    day: "Domingo",
-    time: "9h e 18h",
+      "Um encontro de oração, escuta da Palavra e esperança em Deus, com acolhimento e cuidado espiritual.",
+    day: "Terça-feira",
+    time: "19h",
     location: LOCATION.short,
-    audience: "Toda a família",
+    audience: "Toda a comunidade",
     status: "confirmed",
   },
   {
@@ -78,6 +78,17 @@ export const meetings: Meeting[] = [
     time: "19h",
     location: LOCATION.short,
     audience: "Toda a comunidade",
+    status: "confirmed",
+  },
+  {
+    id: "meeting-familias-domingo",
+    title: "Encontro das Famílias com Deus",
+    description:
+      "Um momento de celebração, ensino da Palavra, oração e comunhão, dedicado ao fortalecimento espiritual das pessoas e de suas famílias.",
+    day: "Domingo",
+    time: "9h e 18h",
+    location: LOCATION.short,
+    audience: "Toda a família",
     status: "confirmed",
   },
 ];

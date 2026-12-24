@@ -1,11 +1,11 @@
 import type { NavigationItem } from "@/types/content";
 
-/** Navegação principal do header (desktop) — simplificada na campanha. */
+/** Navegação principal do header (desktop) — foco na programação e visita. */
 export const primaryNavigation: NavigationItem[] = [
   { label: "Início", href: "/" },
+  { label: "Cultos e encontros", href: "/cultos-e-encontros" },
   { label: "Sobre nós", href: "/sobre" },
   { label: "Nossa fé", href: "/nossa-fe" },
-  { label: "Cultos e encontros", href: "/cultos-e-encontros" },
   { label: "Comunidade", href: "/comunidade" },
   { label: "Contato", href: "/contato" },
 ];
@@ -19,9 +19,8 @@ export const visitCta: NavigationItem = {
 
 /** Links secundários (menu mobile expandido / footer). */
 export const secondaryNavigation: NavigationItem[] = [
-  { label: "Inauguração", href: "/inauguracao" },
   { label: "Pedido de oração", href: "/oracao" },
-  { label: "Visite-nos", href: "/visite-nos" },
+  // A visita já tem CTA destacado no menu.
 ];
 
 export const footerNavigation: {
@@ -34,24 +33,16 @@ export const footerNavigation: {
       { label: "Sobre nós", href: "/sobre" },
       { label: "Nossa fé", href: "/nossa-fe" },
       { label: "Comunidade", href: "/comunidade" },
+      { label: "Nossa inauguração", href: "/inauguracao" },
       { label: "Visite-nos", href: "/visite-nos" },
     ],
   },
   {
     title: "Participe",
     items: [
-      { label: "Inauguração", href: "/inauguracao" },
       { label: "Cultos e encontros", href: "/cultos-e-encontros" },
       { label: "Pedido de oração", href: "/oracao" },
       { label: "Contato", href: "/contato" },
-    ],
-  },
-  {
-    title: "Conteúdos",
-    items: [
-      { label: "Blog", href: "/blog" },
-      { label: "Mensagens", href: "/mensagens" },
-      { label: "Cursos", href: "/cursos" },
     ],
   },
 ];

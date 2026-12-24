@@ -9,7 +9,7 @@ import { LOCATION } from "@/content/contact";
 export const inaugurationCampaign = {
   id: "inauguracao-2026",
   /** Interruptor manual imediato */
-  enabled: true,
+  enabled: false,
   name: "1º Encontro das Famílias com Deus",
   eyebrow: "CULTO DE INAUGURAÇÃO · 06 DE DEZEMBRO",
   subtitle: "Um novo começo para você e sua família.",
